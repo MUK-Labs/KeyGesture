@@ -1,0 +1,303 @@
+@font-face {
+  font-family: DM Sans;
+  src: url(assets/dm-sans.woff2) format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  font: 15px 'DM Sans', Helvetica, Arial, sans-serif;
+  --ink: #20211f;
+  --quiet: #676863;
+  --line: #deded7;
+  --accent: #f65b29;
+  --dark: #191b1a;
+  --gap: clamp(16px, 1.65vw, 25px);
+  --pad: clamp(20px, 2vw, 30px);
+  --radius: 17px;
+  color: var(--ink);
+  background: #f4f3ef;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, fieldset { margin: 0 }
+body { margin: 0 auto; padding: 0 4vw 32px; max-width: 1440px }
+[hidden], .icons { display: none !important }
+svg {
+  width: 20px; height: 20px;
+  flex: none;
+  fill: none; stroke: currentColor;
+  stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.85;
+}
+.small { width: 16px; height: 16px }
+button, select, input {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+  accent-color: var(--accent);
+}
+button, h1, nav, .cc, .dialogHeading, .controlHeading, .controlHeading h2, header, .check, .macroHeading, .signal, .notes, .topbar, .bottombar, .viewTools {
+  display: flex; align-items: center;
+}
+button {
+  justify-content: center;
+  font-weight: 610;
+  gap: 9px;
+  min-height: 39px;
+  border-radius: 9px;
+  transition: background .15s, color .15s, border-color .15s;
+}
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #ee8759; outline-offset: 2px }
+header, .dialogHeading, .topbar, .bottombar, .macroHeading, .controlHeading { justify-content: space-between }
+header { min-height: clamp(86px, 11vh, 118px); gap: 20px }
+h1 { gap: 11px; font-size: 30px; font-weight: 770; letter-spacing: -.055em }
+nav { gap: 12px; font-size: 14px }
+.outline { border: 1px solid #cecec7; padding: 0 14px; background: #fbfbf880 }
+.outline:hover, select:hover { background-color: white; border-color: #9c9d95 }
+#synth { padding: 0 10px }
+#guide { color: #585a55; width: 30px; margin-left: 2px }
+#guide svg { width: 22px; height: 22px }
+#guide:hover { color: black }
+#midi span { max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#midi.active svg:first-child { color: #0a8271 }
+#panic i { width: 10px; height: 10px; border-radius: 2px; background: #e74e2c }
+#panic.active { background: var(--ink); color: white; border-color: var(--ink) }
+#panic.active i { border-radius: 50%; background: #63dec6 }
+.switch {
+  flex: none; width: 32px; height: 19px;
+  padding: 3px; border-radius: 20px;
+  background: #c1c2bb;
+  transition: background .2s;
+}
+.switch::after {
+  content: ''; display: block; height: 13px; width: 13px; border-radius: 50%; background: white;
+  box-shadow: 0 1px 3px #0002;
+  transition: transform .18s;
+}
+[aria-pressed=true] .switch { background: var(--accent) }
+[aria-pressed=true] .switch::after { transform: translateX(13px) }
+main { display: grid; grid-template-columns: minmax(0, 1.92fr) minmax(342px, 1fr); gap: var(--gap) }
+.panel, #instrument {
+  background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 2px 3px #22221403;
+  overflow: hidden;
+}
+#instrument {
+  border: none;
+  color: #fff; background: var(--dark);
+  display: flex; flex-direction: column;
+  min-height: clamp(488px, 58vh, 685px);
+}
+#view {
+  flex: 1 1 auto;
+  position: relative; isolation: isolate;
+  background: radial-gradient(ellipse at 50% 50%, #25292750, #10121233), radial-gradient(#ffffff25 .85px, transparent .95px) center / 22px 22px, #171918;
+  overflow: hidden;
+}
+#stage { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none }
+#view.live canvas { cursor: auto; touch-action: auto }
+.topbar, .bottombar { position: absolute; left: 0; right: 0; padding: 19px 22px; pointer-events: none }
+.topbar { top: 0 }
+.bottombar { bottom: 0; background: linear-gradient(transparent, #14151480) }
+.topbar button, .bottombar button { pointer-events: auto }
+.topbar button {
+  min-height: 34px; min-width: 34px; color: #fdfcf8;
+  border: 1px solid #ffffff27; background: #272927db; border-radius: 8px;
+}
+.topbar button:hover { background-color: #424440 }
+#demo { font-size: 13px; font-weight: 580; gap: 8px; padding: 0 9px 0 12px; border-radius: 20px }
+#demo i { width: 7px; height: 7px; background: #ffa568; border-radius: 50% }
+.live #demo i { background: #63dec6 }
+#demo:disabled { cursor: auto }
+#demo svg { margin-left: 2px; width: 14px; height: 14px }
+.viewTools { gap: 8px }
+#picture[aria-pressed=false] { color: #b6b7b2; position: relative }
+#picture[aria-pressed=false]::before { content: ''; width: 25px; position: absolute; height: 1.5px; background: white; transform: rotate(45deg) }
+#gesture { text-shadow: 0 1px 6px #000; color: #f2f2eb; font-size: 15px; font-weight: 550; letter-spacing: .01em }
+#capture, .primary { background: var(--accent); color: #fff; padding: 0 18px; min-height: 43px; font-size: 15px; font-weight: 660 }
+#capture:hover, .primary:hover { background: #e74a16 }
+.live #capture { background: #242624c9; border: 1px solid #ffffff55 }
+#message { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 14px 18px; border-radius: 10px; background: #161716e8; text-align: center; min-width: min(80%, 250px) }
+.notes { background: #222423; border-top: 1px solid #ffffff17; padding: 18px 22px; gap: 20px; min-height: 98px }
+.readout { min-width: 84px }
+.readout strong { display: block; font-size: 32px; letter-spacing: -.045em; font-weight: 600; line-height: 1.18 }
+.readout span { font-size: 12px; color: #bcbdba; font-weight: 520; white-space: nowrap }
+#keyboard { flex: 1; position: relative; display: flex; height: 60px; pointer-events: none }
+#keyboard span {
+  width: var(--key); display: flex; justify-content: center; align-items: end;
+  border-radius: 3px;
+  font-size: 10px; color: #73746f; padding-bottom: 4px; font-weight: 620;
+  background: #e2e3dd;
+  border: 1px solid #222423;
+}
+#keyboard span.black {
+  position: absolute; width: calc(.62 * var(--key)); height: 61%;
+  transform: translateX(-50%); background: #222423;
+  border-radius: 0 0 3px 3px; z-index: 1;
+}
+#keyboard span.on { background: var(--accent); color: white }
+#instrument:fullscreen { border-radius: 0; width: 100vw; height: 100vh }
+#mapping, #music { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(15px, 2.3vh, 25px) }
+#mapping, #controls { padding: var(--pad) }
+#music { padding: 0; min-width: 0; border: 0 }
+#music:disabled { opacity: .43 }
+h2, label { display: block; font-size: 14px; font-weight: 670; letter-spacing: -.01em }
+.segments { display: flex; background: #efefeb; padding: 4px; border-radius: 10px; margin-top: 8px }
+.segments button { flex: 1; min-height: 38px; border-radius: 7px; font-weight: 600; color: #555752 }
+.segments button:hover { color: #111 }
+.segments button[aria-pressed=true] { color: #fff; background: #202220; box-shadow: 0 1px 3px #0002 }
+select {
+  display: block;
+  width: 100%; height: 42px;
+  margin-top: 7px;
+  appearance: none;
+  border: 1px solid #d6d7d1; border-radius: 8px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23505350' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.8'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 10px center / 18px no-repeat;
+  padding: 0 32px 0 13px;
+  font-size: 15px; font-weight: 530; text-overflow: ellipsis;
+}
+.keyFields, .portFields { display: grid; grid-template-columns: 1fr 2.25fr 1.06fr; gap: 10px }
+.keyFields label, .portFields label { min-width: 0 }
+p { color: var(--quiet); font-size: 14px; line-height: 1.5 }
+#description { margin-top: 9px; font-size: 13.5px; min-height: 3em; text-wrap: pretty }
+.slider span { display: flex; justify-content: space-between; align-items: baseline }
+.slider output { font-weight: 560; font-size: 13px; color: var(--quiet); white-space: nowrap }
+input[type=range] {
+  display: block; appearance: none;
+  height: 18px; width: 100%; margin-top: 8px;
+  background: linear-gradient(to right, var(--accent) var(--fill), #e5e5e0 var(--fill)) center / 100% 4px no-repeat;
+}
+input[type=range]::-webkit-slider-thumb {
+  appearance: none; width: 15px; height: 15px; background: var(--accent); border-radius: 50%;
+  box-shadow: 0 1px 3px #66220021;
+}
+input[type=range]::-moz-range-thumb { background: var(--accent); width: 15px; height: 15px; border: 0; border-radius: 50% }
+#controls { grid-column: 1/-1 }
+.controlHeading { gap: 15px; margin-bottom: 23px }
+.controlHeading h2, .dialogHeading h2 { font-size: 20px; font-weight: 710; letter-spacing: -.035em; gap: 9px }
+.controlHeading h2 svg { color: var(--accent); width: 23px; height: 23px; stroke-width: 2.2 }
+.controlHeading .slider { display: flex; align-items: center; gap: 13px; font-size: 13px; font-weight: 600 }
+.controlHeading .slider output { width: 47px; text-align: right }
+#smoothing { width: clamp(86px, 10vw, 154px); margin: 0 }
+#macros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.macro { padding: 0 var(--pad); border-right: 1px solid #e6e6e0; min-width: 0 }
+.macro:first-child { padding-left: 0 }
+.macro:last-child { padding-right: 0; border: none }
+.macroHeading { gap: 6px }
+.toggle { min-height: 28px; font-size: 15px; font-weight: 650; letter-spacing: -.015em }
+.toggle .switch { transform: scale(.9); margin: 0 -2px }
+.cc {
+  gap: 5px; color: var(--quiet); font-weight: 580; font-size: 12px;
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 5px 4px 8px;
+}
+.cc input { width: 27px; color: var(--ink); font-size: 13px; font-weight: 650; cursor: text; appearance: textfield }
+.cc input::-webkit-inner-spin-button { appearance: none }
+.signal { margin-top: 14px; gap: 12px }
+.signal output { font-size: 30px; letter-spacing: -.05em; font-weight: 560; line-height: 1.1; min-width: 1.65em }
+.signal canvas { width: 0; flex: 1; height: 43px; border-bottom: 1px solid #e9e9e3 }
+.invert { color: #858882; border-radius: 6px; min-height: 28px; width: 27px; border: 1px solid var(--line) }
+.invert:hover { color: var(--ink) }
+.invert svg { width: 16px; height: 16px }
+.invert[aria-pressed=true] { color: #cc4114; background: #ffede6; border-color: #ffd3c2; transform: scaleY(-1) }
+dialog {
+  width: min(440px, 92vw); margin: auto;
+  background: white; color: var(--ink); padding: var(--pad);
+  border: 0; border-radius: var(--radius); box-shadow: 0 10px 40px #27281b25;
+}
+dialog::backdrop { background: #13141175; backdrop-filter: blur(4px) }
+form { display: flex; flex-direction: column; gap: 16px }
+.dialogHeading button { width: 30px; min-height: 30px }
+.dialogHeading button:hover { background: #f2f2ee }
+.portFields { grid-template-columns: minmax(0, 1fr) 88px }
+.check { gap: 8px; font-weight: 530 }
+.check input { width: 16px; height: 16px }
+#connect { background: var(--ink) }
+#midiStatus:empty { display: none }
+h3 { font-size: 15px; margin-bottom: -10px }
+#notice {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  color: white; background: var(--ink); padding: 14px 20px; border-radius: 10px;
+  width: max-content; max-width: 90vw; z-index: 5; box-shadow: 0 4px 24px #0002;
+}
+@media (max-width: 1120px) {
+  :root { --pad: 19px }
+  body { padding-inline: 3vw }
+  .macro { padding-inline: 14px }
+  .signal { gap: 6px }
+  .toggle { font-size: 14px; gap: 6px }
+  .topbar, .bottombar { padding: 16px }
+}
+@media (max-width: 935px) {
+  #macros { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px }
+  .macro:nth-child(odd) { padding: 0 20px 0 0 }
+  .macro:nth-child(even) { padding: 0 0 0 20px; border: none }
+  .notes { gap: 12px; padding: 14px 16px }
+  .readout { min-width: 60px }
+  .readout strong { font-size: 26px }
+  #keyboard span { font-size: 9px }
+}
+@media (max-width: 810px) {
+  main { grid-template-columns: 1fr }
+  #instrument { min-height: 0 }
+  #view { aspect-ratio: 1.65 }
+  #mapping { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px }
+  #music { grid-column: 1/-1; display: grid; grid-template-columns: 1.45fr 1fr; gap: 17px }
+  #music .slider { grid-column: 1/-1 }
+  #description { min-height: 0 }
+  h1 { font-size: 26px; gap: 8px }
+  h1 img { width: 32px }
+  nav { gap: 7px }
+  .outline { padding-inline: 10px }
+  #synth { padding: 0 6px }
+  #midi span { max-width: 110px }
+}
+@media (max-width: 670px) {
+  :root { --pad: 17px; --gap: 14px }
+  header { flex-wrap: wrap; padding: 14px 0; gap: 8px }
+  nav { flex: 1 0 100%; justify-content: space-between; font-size: 13px }
+  #guide { position: absolute; right: 3vw; top: 14px }
+  #synth { padding-left: 0 }
+  nav button { gap: 6px }
+  .outline { min-height: 36px }
+  #view { aspect-ratio: 1.22 }
+  .topbar, .bottombar { padding: 11px }
+  #capture { min-height: 38px; font-size: 13px; padding-inline: 12px }
+  #gesture { font-size: 13px }
+  .notes { min-height: 74px; gap: 8px; padding: 10px 12px }
+  #keyboard { height: 46px }
+  #keyboard span { font-size: 0; border-width: .5px }
+  .readout span { font-size: 10px }
+  #mapping, #music { display: flex; gap: 15px }
+  .controlHeading { align-items: stretch; flex-direction: column; gap: 12px }
+  #smoothing { flex: 1 }
+  .macroHeading { flex-wrap: wrap }
+  .macro:nth-child(odd) { padding-right: 12px }
+  .macro:nth-child(even) { padding-left: 12px }
+  .signal { margin-top: 6px }
+  .signal output { font-size: 23px }
+  .invert { border: none; width: 20px }
+}
+@media (max-width: 380px) {
+  nav svg:not(#guide svg, .small) { display: none }
+  #macros { grid-template-columns: 1fr; gap: 16px }
+  #macros .macro { padding: 0; border: 0 }
+}
+@media (max-height: 800px) and (min-width: 811px) {
+  :root { --pad: 19px; --gap: 16px }
+  header { min-height: 76px }
+  #instrument { min-height: 455px }
+  #mapping, #music { gap: 14px }
+  .controlHeading { margin-bottom: 16px }
+  .signal { margin-top: 8px }
+}
+.slider:has(input:disabled) { opacity: .46 }
+#music:disabled .slider { opacity: 1 }
+@media (min-width: 381px) and (max-width: 495px) {
+  .macroHeading { flex-direction: column; align-items: flex-start }
+  .macroHeading .cc { width: 100%; justify-content: space-between }
+}
